@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Signed orders at positive density}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -41,7 +41,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -168,7 +168,11 @@ This holds also for any family already within $o(n^r)$ words
 of a complete family of the correct limiting density. To verify
 the application of \cite{Dense}, the shifted approximation in
 its Section 2 uses only leading optimality. The density gap
-excludes the complementary alternative. In its Section 4, round
+excludes the complementary alternative. If the approximation is
+given in a specified orientation, the rest of this initial estimate
+also holds at $a=2^{-1/r}$, since \eqref{margin} stays strict
+there and the rounding bound of \cite{Dense} includes that limit.
+In its Section 4, round
 letters by the half-link test, writing $w$ for the resulting
 ground size and $T$ for the total error there. The loss and
 rounding inequalities there concern arbitrary nearby families.
@@ -749,7 +753,7 @@ of the density range changes at most two such intervals.
 \end{proof}
 
 \section{Finite comparisons and scope}
-The script \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/checks/row_counts.py}{\texttt{row\_counts.py}} constructs both exterior
+The script \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/checks/row_counts.py}{\texttt{row\_counts.py}} constructs both exterior
 families and counts edges via shared lines. It checks $3942$
 pairs of constructions at ranks four, five and seven, including
 $984$ tests of the mixed equality pattern. It also checks
@@ -783,7 +787,7 @@ $n$&$k$&$q$&$f$&Difference\\
 These computations do not certify unrestricted optimality at
 these dimensions.
 
-The script \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/checks/growing_rows.py}{\texttt{growing\_rows.py}} counts the strict comparisons
+The script \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/checks/growing_rows.py}{\texttt{growing\_rows.py}} counts the strict comparisons
 $A_+>A_-$ without enumerating all sizes. Between successive
 breakpoints of either row index the quadratic terms cancel
 and the difference is affine in $y$. Counting the positive
@@ -805,7 +809,7 @@ at $B=a^3$ for $3\le a\le13$. These are checks on the two
 score functions alone.
 
 Lean 4.34.1 checks $17$ declarations in
-\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/lean/RepeatedRows.lean}{\texttt{RepeatedRows.lean}}, including the row counts, coefficient
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/lean/RepeatedRows.lean}{\texttt{RepeatedRows.lean}}, including the row counts, coefficient
 comparison at the meeting point and the algebraic margins in
 the trimming argument. The selection, concentration and complete
 theorems remain written proofs.
@@ -818,10 +822,10 @@ yield further failures.
 No priority claim is made.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}
@@ -836,11 +840,9 @@ Sci. Hungar. \textbf{32} (1978), 97--120.
 \href{https://people.math.ethz.ch/~sudakovb/erdos-rademacher-ekr.pdf}{\emph{The minimum number of disjoint pairs in set systems and related problems}},
 Combinatorica \textbf{36} (2016), 623--660.
 \bibitem{Dense} R. Gounder and S. Schmidt, \emph{Exact recursion
-at positive density in the Kleitman--West problem}, companion
-preprint, 30 December 2026.
+at positive density in the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-dense-recursion/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Unions} R. Gounder and S. Schmidt, \emph{Exact nesting
-near unions of stars in the Kleitman--West problem}, companion
-preprint, 30 December 2026.
+near unions of stars in the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-star-unions/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Zeng} J. Zeng, \emph{Uniform asymptotics for the Kleitman--West
 problem}, \href{https://arxiv.org/abs/2611.05162}{arXiv:2611.05162}.
 \end{thebibliography}

@@ -1,21 +1,25 @@
 # Repeated failures of signed orders at positive density
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)  
-Research preprint · 30 December 2026 · [v1.0.0](https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.0.0) · [Correspondence](mailto:robin@vaionex.com)
+Research preprint · 30 December 2026 · [v1.1.0](https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.1.0) · [Correspondence](mailto:robin@vaionex.com)
 
-[PDF](https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.0.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.bib) · [Download all files](https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.0.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density-source.zip)
+[PDF](https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.1.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.bib) · [Download all files](https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.1.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density-source.zip)
 
 For each fixed rank at least four, in the interior of every fixed row q ≥ 2 above a dense binomial size, we determine the exact gap between the unrestricted and signed optima. The limiting proportion of failures within that row is (q−1)/(2q). Counting an explicit construction across growing rows gives at least a constant times n to the power 8/3 failing sizes in every fixed density interval strictly between one half and one.
 
 The proof uses the companion preprint Exact recursion at positive density in the Kleitman-West problem. The unrestricted formula assumes at least q+1 exterior letters and a fixed density gap. The growing-row comparison supplies a lower bound.
 
+## Changes in v1.1.0
+
+Specifies when the initial approximation at limiting density one half is available in a chosen orientation. [Previous edition](https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.0.0).
+
 ## Formal checks
 
 The checks cover the row arithmetic, transition coefficients and trimming margins. The proofs of concentration, selection and the limiting count remain written mathematics.
 
-[RepeatedRows.lean](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/lean/RepeatedRows.lean) (17)
+[RepeatedRows.lean](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/lean/RepeatedRows.lean) (17)
 
-The [Lean log](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/evidence/lean.txt) records 17 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
+The [Lean log](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/evidence/lean.txt) records 17 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
 
 ## Reproduce the checks
 
