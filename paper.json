@@ -1,0 +1,63 @@
+{
+  "id": "Repeated-Failures-of-Signed-Orders-at-Positive-Density",
+  "title": "Repeated failures of signed orders at positive density",
+  "authors": [
+    {
+      "given-names": "Robin",
+      "family-names": "Gounder",
+      "affiliation": "Vaionex Corporation",
+      "email": "robin@vaionex.com"
+    },
+    {
+      "given-names": "Samuel",
+      "family-names": "Schmidt",
+      "affiliation": "Vaionex Corporation, Cornell University"
+    }
+  ],
+  "date": "2026-12-30",
+  "abstract": "For each fixed rank at least four, in the interior of every fixed row q ≥ 2 above a dense binomial size, we determine the exact gap between the unrestricted and signed optima. The limiting proportion of failures within that row is (q−1)/(2q). Counting an explicit construction across growing rows gives at least a constant times n to the power 8/3 failing sizes in every fixed density interval strictly between one half and one.",
+  "scope": "The proof uses the companion preprint Exact recursion at positive density in the Kleitman-West problem. The unrestricted formula assumes at least q+1 exterior letters and a fixed density gap. The growing-row comparison supplies a lower bound.",
+  "keywords": [
+    "Johnson graph",
+    "Kleitman–West problem",
+    "signed lexicographic order",
+    "edge isoperimetry"
+  ],
+  "pages": 11,
+  "pdf": {
+    "path": "Repeated-Failures-of-Signed-Orders-at-Positive-Density.pdf",
+    "sha256": "ba91c148be820aebee627f93036ba23163826648975e5305b30af90314cc87bf",
+    "bytes": 268975
+  },
+  "tex": {
+    "path": "Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex",
+    "sha256": "02b72b36cc2931e18d8b50b7e3bc58a0ddd29bf0b373189115baea7da0454085",
+    "bytes": 39298
+  },
+  "pdf_url": "https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.0.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.pdf",
+  "tex_url": "https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.0.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex",
+  "repository": "https://github.com/Kohze/kleitman-west-repeated-failures",
+  "source_directory": "https://github.com/Kohze/kleitman-west-repeated-failures/tree/v1.0.0/",
+  "citation": "Repeated-Failures-of-Signed-Orders-at-Positive-Density.bib",
+  "release": "https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.0.0",
+  "version": "v1.0.0",
+  "status": "preprint",
+  "resource_type": "report",
+  "ai_disclosure": "OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.",
+  "formal_scope": "The checks cover the row arithmetic, transition coefficients and trimming margins. The proofs of concentration, selection and the limiting count remain written mathematics.",
+  "declarations": {
+    "RepeatedRows": 17
+  },
+  "lean_sources": [
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/lean/RepeatedRows.lean"
+  ],
+  "computations": [
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/checks/row_counts.py",
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/checks/growing_rows.py"
+  ],
+  "evidence": [
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/evidence/growing_rows.json",
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/evidence/lean.txt",
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/evidence/row_counts.json"
+  ]
+}

@@ -1,0 +1,847 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={Repeated failures of signed orders at positive density}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Signed orders at positive density}
+\fancyhead[R]{\small\color{sea}Kleitman--West problem}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}[1]{\binom{#1}{2}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\av}{\overline d}
+\newcommand{\set}[2]{\binom{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\mathcal C(#1)}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\sco}{\Phi}
+\newcommand{\row}{\mathcal R}
+\title{\vspace{-30pt}\bfseries\color{ink}Repeated failures of signed orders\\at positive density}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small 30 December 2026\vspace{-5pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a rank $r\ge4$. For each fixed $q\ge2$ we determine an interval
+of sizes at positive density where every signed lexicographic
+order loses in the Kleitman--West problem. Write the size as
+$\binom kr+qB+f$ with $B=k-r+2$. In the interior of a row,
+the gap is the positive part of $\binom q2(B-q-1)-q^2 f$.
+Here the complete family on $k$ letters has density bounded above
+one half by a fixed gap and there are at least $q+1$ unused letters.
+Thus the fraction of a row where signed orders lose tends to
+$(q-1)/(2q)$. We also prove exact nesting near binomial sizes
+throughout this density range. Counting witnesses across growing
+rows yields at least a constant times $n^{8/3}$ failures in every
+fixed density interval strictly above half and below one.
+The proofs use the local estimates
+of the companion paper on exact recursion.
+\end{abstract}
+
+\section{Results}
+Write $M_r(n,m)$ for the maximum number of edges induced by
+$m$ vertices in $J(n,r)$, where the vertices are the $r$-sets
+on $[n]$ and adjacency means one exchange. A signed lexicographic
+order chooses the coordinate order and, at each coordinate,
+the preferred membership bit. Let $S_r(n,m)$ be the largest
+edge count of an initial segment of such an order. Write
+\[
+ V=\binom nr,\quad N=\binom kr,\quad A\subset[n],\quad
+ |A|=k,\quad \cl A=\binom Ar,\quad d=n-k,\quad B=k-r+2.
+\]
+We call the letters in $A$ inner and the rest exterior. Put
+$C(x)=x(x-1)/2$.
+
+\begin{theorem}\label{main}
+Fix $r\ge4$, $q\ge2$ and $\eps>0$. Suppose
+\[
+ N\ge(1/2+\eps)V,\qquad d\ge q+1,\qquad
+ \eps B\le f\le(1-\eps)B,\qquad y=qB+f,\quad m=N+y .
+\]
+For all sufficiently large $n$, put $p=C(q)$ and
+\begin{align*}
+ E_0&=r(k-r)N/2+(B-1)y,\\
+ L&=qC(B)+p(B-q+1)+C(f+p)+2q(f+p),\\
+ G&=qC(B)+p(2B+q-1)+C(f-p)+q(f-p).
+\end{align*}
+Then
+\[
+ S_r(n,m)=E_0+L,\qquad M_r(n,m)=E_0+\max\{L,G\}.
+\]
+In particular
+\begin{equation}\label{gap}
+ M_r(n,m)-S_r(n,m)=\max\{0,p(B-q-1)-q^2 f\}.
+\end{equation}
+\end{theorem}
+
+For example, the gap in row two is the positive part of
+$B-3-4f$ and in row three it is the positive part of
+$3(B-4)-9f$. In each fixed row, counting integer $0\le f<B$,
+the fraction of failures tends to $(q-1)/(2q)$ as $n$ grows.
+Indeed apply the theorem with arbitrarily small fixed endpoint
+strips, keeping the density gap fixed. This is compatible with
+the density-one assertion for signed orders in \cite{Dense}.
+The rows here contain only order $n$ sizes per binomial interval.
+
+\begin{corollary}\label{many}
+For each fixed $r\ge4$ and fixed $1/2<\alpha<\beta<1$, the number
+of sizes in $[\alpha V,\beta V]$ admitting no optimal signed order,
+divided by $n^2$, tends to infinity.
+\end{corollary}
+\begin{proof}
+Use a closed subinterval of positive length inside the given
+density interval. There are at least $c n$ binomial sizes there,
+with $c>0$ depending only on the interval and $r$, by the step
+sizes $\binom{k}{r-1}$. Use $B/16\le f\le B/8$ in rows
+$2\le q\le Q$ for any fixed $Q$. For large $n$ the ranges are
+disjoint and stay in the original interval. Each row contributes
+at least $c' n$ failures per binomial size by \eqref{gap}, with
+$c'$ independent of $Q$. Now let $Q$ increase.
+\end{proof}
+
+We give a structural input that also applies well beyond bounded
+rows. Families are nested if one contains the other.
+\begin{theorem}\label{nested}
+Fix $r\ge3$, $\eps>0$. Suppose $N\ge(1/2+\eps)V$ and
+$|m-N|=o(n^{r-1})$. For all sufficiently large $n$ every
+optimizer is nested with $\cl A$ for some $k$-set $A$.
+Consequently, for $s=N-m\ge0$ in this range,
+\[
+ M_r(n,N-s)=r(k-r)N/2-r(k-r)s+M_r(k,s).
+\]
+\end{theorem}
+The little-oh statement is sequential. It implies a window of
+radius $\delta n^{r-1}$ for some $\delta>0$ depending on $r,\eps$,
+by taking a counterexample sequence if no such constant exists.
+
+\paragraph{Inputs.}
+We use the continuous equality analysis and the rounded comparison
+in \cite{Dense}, which depend on Zeng \cite{Zeng}. The trimming
+argument below develops the active-line selection used for very
+small exterior proportions in \cite{Unions}. Das, Gan and Sudakov
+\cite[Theorem 1.8]{DGS} give the ordinary lexicographic optimum at
+the small sizes inside one link. We prove the competition between
+different exterior letters by direct counting.
+
+\section{Trimming near a complete family}
+We give details of the two error estimates because the proportion
+$d/n$ need not vanish. Work along subsequences with $k/n\to a$.
+Then $a\ge 2^{-1/r}$ and
+\begin{equation}\label{margin}
+ (r+1)(1-a)<1
+\end{equation}
+by the strict binomial inequality $(1+1/r)^r>2$.
+
+\paragraph{Initial approximation.}
+Write $e(X)$ for induced edges, $e(X,Z)$ for edges joining
+disjoint families, and $\Delta=M_r(n,m)-e(X)$. For a shifted
+family with $|m-N|=o(n^{r-1})$ and $\Delta=o(n^r)$, there is
+an $A$ of size $k$ such that
+\begin{equation}\label{close}
+ H=\cl A\setminus X,\qquad Y=X\setminus\cl A,\qquad
+ |H|+|Y|=O(|m-N|+\Delta/n).
+\end{equation}
+This holds also for any family already within $o(n^r)$ words
+of a complete family of the correct limiting density. To verify
+the application of \cite{Dense}, the shifted approximation in
+its Section 2 uses only leading optimality. The density gap
+excludes the complementary alternative. In its Section 4, round
+letters by the half-link test, writing $w$ for the resulting
+ground size and $T$ for the total error there. The loss and
+rounding inequalities there concern arbitrary nearby families.
+With $B_i'=r(i-r)\binom ir$, they give
+\[
+ 2e(X)\le B_w'+(r+1)w\left(m-\binom wr\right)
+                 -\kappa nT+o(nT)
+\]
+for a constant $\kappa>0$. Use the consecutive increments
+$(r+1)(i-r+1)\binom i{r-1}$ of $B_i'$ and
+$|\binom wr-N|\le T+|m-N|$. Comparing with
+$B_k'-2rn|m-N|-2\Delta$ gives the asserted bound on $T$.
+It is $o(n^{r-1})$, forcing $w=k$ by the step size.
+
+\paragraph{Active directions.}
+A direction of a word is specified by the letter removed.
+Its line consists of the words containing the remaining letters.
+In a family $Z$ call a direction active if its line has at least
+$\lambda n$ members, for a small fixed $\lambda>0$.
+We use two observations.
+\begin{enumerate}
+\item If $W\subset Z$ has size at least $\eta|Z|>0$ and each
+member has at least $b$ active directions in $Z$, then the
+words of $W$ collectively contain $\Omega_{\eta,\lambda,r}(n^b)$
+different $b$-sets. If every word of $W$ has exactly two
+exterior letters and an active exterior direction, we may
+require the $b$-sets to contain an exterior letter for $b\ge1$.
+\item If $|Z|=o(n^{j+1})$, all but $o(|Z|)$ words have at most
+$j$ active directions. Thus $2e(Z)\le(j+o(1))n|Z|$. With
+all letters inner one can replace $n$ by $k$ in this last bound.
+\end{enumerate}
+Indeed there are at most $r|Z|/(\lambda n)$ active lines.
+Repeatedly empty from $W$ any such line with positive current
+size below $\eta\lambda n/(2r)$. At least half the words remain.
+Starting at one remaining word, successively replace and mark
+$b$ letters, each time choosing an unmarked active direction
+with a fixed tie rule. Allow the letter to stay. Each step has
+at least $\eta\lambda n/(2r)$ choices within the remainder.
+A final marked set accounts for at most $b!$ ordered choices.
+For the extra requirement use the active exterior direction
+first. Every replacement at that step is exterior by the fixed
+number of exterior letters. This proves the first observation.
+The second follows with $b=j+1$ by counting subsets of the words,
+then letting $\lambda$ decrease to zero for the degree bound.
+
+\begin{lemma}\label{trim}
+Suppose $|H|+|Y|=o(n^{r-1})$ in the notation of \eqref{close},
+$t=\min\{|H|,|Y|\}>0$. There is an exchange filling $t$ holes
+and removing $t$ exterior words which improves $e(X)$ by
+$\Omega(nt)$.
+\end{lemma}
+\begin{proof}
+Pass to a further subsequence where $t=\Omega(n^j)$ and
+$t=o(n^{j+1})$, $0\le j\le r-2$. Put $K=r-j-1$.
+For $U\subset Z$ define the doubled removal cost
+$L_Z(U)=2e(Z)-2e(Z\setminus U)$. For selected $H_0,Y_0$ of
+size $t$ each, the doubled gain is at least
+\begin{equation}\label{gain}
+ 2r(k-r)t-L_H(H_0)-L_Y(Y_0)-2e(Y_0,\cl A).
+\end{equation}
+Indeed when the holes are filled we subtract their internal
+edges and their edges to unfilled holes once each in ordinary
+units. We ignore any new contacts with retained exterior words.
+Take all words of the smaller family.
+
+We explain the selection in the larger family. At an intermediate
+stage let $Z$ be the remainder and $u$ the number still required.
+As long as $u\ge\gamma t$ for a fixed small $\gamma>0$, any
+subfamily $W\subseteq Z$ has only $o(n^K)$ heavy $K$-sets $J$,
+meaning those with more than $u$ members in
+$W_J=\{x\in W:J\subseteq x\}$. This follows from
+$2^r|Z|/u=o(n^K)$. If every word has at least $K$ active
+directions in $Z$ and $|W|=\Omega(|Z|)$, all but $o(|Z|)$ words
+of $W$ have a nonheavy $K$-set by the first observation.
+Consequently we can select a nonempty group $W_J$ of size at
+most $u$ whose mean cost is at most any bound valid on typical
+words plus $o(n)$, for any per-word cost bounded by $O(n)$.
+Indeed average over group incidences and use multiplicity
+at most $2^r$. The same conclusion holds when restricting to
+$J$ meeting the exterior if a positive fraction of $Z$ lies
+in $W$ and satisfies the extra conditions in the first observation.
+For this use the marked conclusion on those words alone.
+We use that doubled removal cost is the sum of degrees in $Z$
+over the group plus the cut to $Z$ outside the group.
+
+\emph{More holes.} Suppose $|H|\ge|Y|$. Take $Z$ inside $H$.
+If a word has fewer than $K$ active directions remove that
+word, at cost at most $2(K-1)k+O_r(\lambda n)$. Otherwise
+take $W=Z$ and a group of typical mean degree, at most
+$(r-2)k+O_r(\lambda n)+o(n)$. Leaving it requires deleting a
+letter in $J$, so the cut adds at most $Kk$ per word.
+Thus the cost per hole in units $n$ is at most
+$(2r-3-j)a+O_r(\lambda)+o(1)$. The entire $Y$ costs at most
+$j+2a+o(1)$ per word including contacts. The margin in
+\eqref{gain} before small errors is $a-j(1-a)>0$.
+
+\emph{More exterior words.} Now $H$ costs at most $ja+o(1)$
+per word. We need a cost strictly below $(2r-j)a$ on the
+other side, including contacts. If a word in the remainder $Z$
+of $Y$ has fewer than $K$ active directions, remove it for
+at most $2(K-1)+2a+O_r(\lambda)+o(1)$ in units $n$.
+This leaves margin $j+2-(2r-j-2)(1-a)>0$.
+Otherwise split $Z$ into $Z_1$ with one exterior letter and
+$Z_2$ with at least two.
+
+If $|Z_2|=o(|Z|)$, typical degrees in $Z$ are at most
+$((r-2)a+1-a+O_r(\lambda)+o(1))n$.
+Indeed each fixed exterior link in $Z_1$ has size
+$o(n^{r-1})$. Apply the second observation in rank $r-1$ to
+the inner directions, uniformly over links, then allow $n-k$
+changes to the exterior letter. The edges into $Z_2$ contribute
+$o(n|Z|)$ in total. Choose a group in $W=Z$ as above. Adding
+the cut $K$ and contacts $2a$ in units $n$ leaves margin
+$1-(r+1-j)(1-a)>0$.
+
+If $|Z_2|=\Omega(|Z|)$, choose within $W=Z_2$.
+Typical degrees in $Z$ are at most $(r-2+O_r(\lambda)+o(1))n$.
+If a positive fraction of $Z$ has exactly two exterior letters
+and an active exterior direction, require $J$ to meet the
+exterior. The cut then costs at most $Kn+k$ per word.
+Indeed changes of a marked letter cost at most $Kn$ in total.
+Any other change leaving the group must reach $Z_1$, hence
+remove the only other exterior letter and insert an inner one.
+If that fraction tends to zero, use ordinary groups and add
+the number of neighbors in $Z_1$ to the cost being averaged.
+It is at most $2\lambda n$ on typical words, as only words with
+two exterior letters can reach $Z_1$. There are no contacts with
+$\cl A$ from $Z_2$. In either case the cost bound $r-2+K+a$
+before small errors leaves margin $2-(2r-1-j)(1-a)>0$.
+
+These strict margins follow from \eqref{margin}. The step bounds
+apply uniformly with any fixed additional slack, since a sequence
+of violating intermediate stages would admit one of the analyzed
+subsequences. Fix $\lambda$ small enough for the margins and stop
+when $u<\gamma t$. Delete those last words arbitrarily at doubled
+cost at most $2rn$ each including contacts. Choosing $\gamma$
+sufficiently small and telescoping gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nested}]
+Shift an optimum to a shifted family, preserving optimality by
+\cite[Lemma 3.1]{Zeng}. Apply \eqref{close} and Lemma~\ref{trim}.
+If the conclusion ever fails on reversing the shifts, the first
+failure still differs from a complete family by $o(n^r)$ words,
+since one shift changes $O(n^{r-1})$. Thus \eqref{close} and
+Lemma~\ref{trim} again apply. This contradiction proves nesting.
+Counting the edges lost by deletion gives the formula.
+\end{proof}
+
+\section{The two constructions and the signed bound}
+For a family containing $\cl A$ write $Y$ for the exterior
+part and $z$ for the number of its words with at least two
+exterior letters. The objective above $E_0$ is
+\begin{equation}\label{objective}
+ \sco(Y)=e(Y)-(B-1)z .
+\end{equation}
+Indeed a word with one exterior letter has $B-1$ neighbors in
+$\cl A$ and other words have none.
+
+\paragraph{One exterior letter.}
+With all words using the same single exterior letter, we need
+$M_{r-1}(k,y)$. By \cite[Theorem 1.8]{DGS}, the ordinary
+lexicographic segment is optimal for large $k$. Use rank $r-1$,
+intersection threshold $r-2$ and $q+2$ initial stars of that
+threshold. Their size bound is
+$C(B+1)-C(B+1-(q+2))$, which exceeds $y$ for large $B$.
+The segment fixes $r-3$ more letters, leaving pairs on $B+1$
+points. The row with $i$ earlier rows has length $B-i$ and each
+of its members has $2i$ contacts with earlier rows. Hence the
+value is
+\[
+ \sum_{i=0}^{q-1}\{C(B-i)+2i(B-i)\}+C(f+p)+2q(f+p)=L .
+\]
+This construction is signed. Prefer zero on the exterior letters
+and then take the ordinary segment in the last link.
+
+\paragraph{One inner core.}
+Fix an inner $(r-2)$-set $U$ and $q$ exterior letters. Take
+the $q$ full rows
+\[
+ \row(i,U)=\{U\cup\{i,x\}:x\in A\setminus U\},
+\]
+one per exterior letter $i$. Include also all $p$ centers
+$U\cup\{i,j\}$ for pairs of them. Two rows have a matching of
+size $B$ between them. Each center sees both full rows and
+pays $B-1$ in \eqref{objective}. The centers themselves span
+$p(q-2)$ edges. Use $f-p$ words in another row on $U$ with
+a fresh exterior letter. Each sees $q$ earlier words, proving
+the formula $G$. Direct subtraction gives $G-L=p(B-q-1)-q^2 f$.
+
+\paragraph{Why the first value is the signed optimum.}
+For a best signed segment one needs the approximation \eqref{close}
+with $O(n)$ errors. We justify this independently of the final
+comparison. By Theorem~\ref{nested}, an optimum has at most
+$E_0+C(y)$ edges. Thus the signed deficit is $O(n^2)=o(n^r)$.
+A signed segment is shifted after a relabeling. List first the
+one-preferring letters in priority order, then the zero-preferring
+letters in reverse priority order. Replacing a letter by an earlier
+one in this list improves the signed word. Hence \eqref{close}
+gives $O(n)$ errors.
+
+As long as at least one exterior letter is available, a preference
+for one at the first remaining coordinate fills its entire branch,
+since $m$ exceeds the branch size. At an exterior coordinate this
+gives order $n^{r-1}$ exterior words. At an inner coordinate one
+can also impose a fixed exterior letter and take the other $r-2$
+letters inside, giving order $n^{r-2}$. Both contradict $O(n)$.
+A preference for zero at an inner coordinate omits all complete
+words through it if the segment fits. If it spills, it contains
+the entire zero branch including order $n^{r-1}$ exterior words.
+Thus the first preference must be zero at an exterior coordinate.
+If at least two remain, the segment fits since
+$y<\binom{k}{r-1}$. Repeat. At the last exterior coordinate
+the zero branch is exactly $\cl A$, with the rest in one link.
+This proves $S_r(n,m)=E_0+L$.
+
+\section{The long lines of an optimizer}
+By Theorem~\ref{nested} it suffices to maximize \eqref{objective}.
+Pass to a subsequence on which $f/B\to\theta\in(0,1)$.
+A line has a core of $r-1$ letters and consists of all extensions
+of this core in $Y$. A core with exactly one exterior letter is
+written $(i,U)$. Its possible inner extensions form $\row(i,U)$,
+called a pure row. Its exterior extensions will be called its tail.
+
+\begin{lemma}\label{long}
+After passing to a further subsequence there are $q$ distinct
+cores $(i,U)$ with all their pure rows present. There is also
+one of the following three possibilities.
+\begin{enumerate}
+\item A different core $(i,U)$ has $(\theta+o(1))B$ pure words.
+\item An all-inner core has $(\theta+o(1))B$ extensions.
+\item One of the $q$ full cores has $(\theta+o(1))B$ tail words.
+\end{enumerate}
+In each case all remaining line lengths are $o(B)$. Every center joining two full cores is present. Apart from the
+specified words and centers joining two of the indicated
+one-exterior cores with common $U$, there are at most $O(1)$
+other words. Their total contribution to the adjusted score
+is bounded above by $o(B)$.
+\end{lemma}
+\begin{proof}
+A line of normalized length $x$ with one exterior core letter
+contributes at most
+\[
+ g(x)=x^2-2(x-1)_+=\lfloor x\rfloor+\{x\}^2
+\]
+to the limiting value of $2\sco/B^2$. Indeed at least
+$(x-1)_+ B$ extensions have a penalty. Here $x<2$ uniformly
+since $d/B$ has limit less than one. An all-inner core has
+$x\le d/B<1$ and the same bound. A core with at least two
+exterior letters has upper contribution $x^2-2x$, strictly
+less for positive limiting $x$.
+
+For precision, list line lengths in decreasing order and extract
+limits after division by $B$, including the limiting pure and
+tail proportions. Each edge belongs to one line, two distinct
+lines meet in at most one word and the total length is $ry$.
+For any fixed initial list the repeated penalties cost only
+$O(1/B)$ in the normalized count, and the sum of its limiting
+lengths is at most $q+\theta$. The squared lengths after the
+first $b$ have normalized sum $O_r((q+1)^2/b)$, uniformly.
+Thus the limiting upper bound is the sum of $g(x)$ over the
+positive limiting lengths, subtracting any strictly wasted
+penalties. Since $g$ is strictly increasing and superadditive,
+with strict superadditivity for two nonintegral arguments,
+the result is at most $q+\theta^2$. Both constructions attain
+this limit. Consequently no mass is missing, every penalty
+bound is tight, and there is exactly one nonintegral length.
+All positive integer lengths are one. This proves the three
+alternatives up to $o(B)$ errors.
+
+We now remove the errors by single exchanges. The adjusted
+degree of a word is its number of neighbors in $Y$ minus
+$B-1$ if it has at least two exterior letters. The adjusted
+degree of any absent exterior word is at most that of any present
+word plus one, by optimality. Every word off the finitely many
+long lines has degree $o(B)$, uniformly, by summing its line
+lengths. A missing pure word of a full core would have degree
+at least $B-o(B)$. On the fractional part, away from intersections,
+some present word has adjusted degree at most $(\theta+o(1))B$.
+Indeed the long line has that length in the first two alternatives,
+and length $(1+\theta+o(1))B$ with a penalty in the third.
+This forces every full pure row to be complete. Likewise any
+missing center joining two full cores would have adjusted degree
+at least $B+1$, so is present.
+
+Let $w$ count other words after setting aside the indicated pure
+rows, the fractional part and the centers joining indicated cores.
+We have $w=o(B)$. Every such word contributes at most $o(B)$ in
+adjusted degree. Off the long lines this was proved above.
+On a long line such a word must be a tail word and lie on
+just one indicated core. Its line has length at most $B+o(B)$,
+and the penalty cancels this bound up to $o(B)$. Thus removing
+all $w$ decreases the adjusted score by at most $o(B)w$.
+
+The retained score is at most
+$qC(B)+C(f-w)+O(B)$. Indeed the pure rows overlap by only
+$O(1)$ words. Between distinct disjoint portions of lines each
+word has at most two neighbors on another line that does not
+contain it. Intersections and centers affect $O(B)$ edges in
+total. In the tail alternative its contacts with the pure row
+are canceled up to one per word by the penalty. Comparing with
+$L$ now gives $w=O(1)$, since $C(f)-C(f-w)=(\theta+o(1))Bw$
+for $w=o(B)$. This treatment also covers a fractional line with
+no room for further extensions.
+\end{proof}
+
+\section{Counting the interactions}
+Among the $q$ full cores let $P$ count pairs with the same
+exterior letter and inner sets differing by one exchange.
+Let $Q$ count pairs with the same inner set and different
+exterior letters. Thus $P+Q\le p=C(q)$. The number of repeated
+words in the sum of pure row sizes, counting multiplicity in
+excess of one, is some $b\le P$. There are exactly $Q$ centers
+between full cores.
+
+Put
+\[
+ T_0=qC(B)+C(f).
+\]
+We compare the coefficient of $B$ in the excess over $T_0$,
+after passage to subsequences so the finitely many incidence
+patterns and $w$ in Lemma~\ref{long} are fixed. The two benchmark
+coefficients are
+\begin{equation}\label{benchmark}
+ \ell=(1+\theta)p+2q\theta,\qquad
+ g=(2-\theta)p+q\theta.
+\end{equation}
+The full pure rows together with their centers have adjusted
+score at most
+\begin{equation}\label{fullbound}
+ qC(B)+(P+2Q)B+O(1).
+\end{equation}
+For two cores forming a $P$ pair, the pure rows share one word,
+and away from it the cross edges form a matching of size $B-1$.
+Edges incident to the common word were already counted in the
+row cliques. For a $Q$ pair there is a matching of size $B$.
+For any other pair there are $O(1)$ cross edges. Indeed with
+different exterior letters the inner sets of the words must
+coincide, and with the same exterior letter two or more differences
+of the inner cores require both extensions to come from the
+differences. Each center contributes at most $B+O(1)$ after
+penalty, since it is on two full cores and has at most two
+neighbors on any line not containing it. These counts give
+\eqref{fullbound} even with multiple intersections.
+
+\paragraph{A partial pure row.}
+In the first case of Lemma~\ref{long} let $u,v$ count full
+cores in relations $P,Q$, respectively, to the partial core.
+There can be $h\le v$ additional centers incident with that core.
+The partial row supplies $f+b-Q-h-w$ new pure words beyond the
+full rows. For each of the $u$ rows each new word sees at most
+two neighbors, and for each of the $v$ rows at most one. All
+other full rows contribute $O(1)$ edges in total. Previously
+counted centers off the partial line contribute $O(1)$ also.
+Each additional center has adjusted contribution at most
+$\theta B+o(B)$ since it sees one full and one partial row.
+Using $b\le P$, the resulting coefficient is at most
+\begin{equation}\label{pattern}
+ (1+\theta)P+(2-\theta)Q+\theta(2u+v)-\theta w.
+\end{equation}
+Here the $h$ terms cancel, regardless of which centers are used.
+
+\paragraph{A partial all-inner line.}
+In this case replace $2u+v$ in \eqref{pattern} by the number
+of full inner cores contained in the all-inner core $K$ of
+size $r-1$. Indeed the new word $K\cup\{j\}$ with $j$ different
+from the full exterior labels sees precisely the common word
+$K\cup\{i\}$ in a row $(i,U)$ with $U\subset K$, and nothing
+in the other rows. At the bounded number of exceptional label
+choices the word, if new, still has at most two neighbors per
+row. The centers are off this line.
+
+\paragraph{A partial tail.}
+Replace $2u+v$ by $1+v_0$, where $v_0$ is the number of $Q$
+partners of the core carrying the tail. Each new word sees the
+$B$ words of its own row, pays $B-1$, and sees each of the
+$v_0$ centers on that line. Other centers give $O(1)$ additional
+edges in total. Apart from the bounded number of new words using
+a second exterior label among the full labels, a neighbor in
+a different full row must be obtained by deleting the new
+exterior letter. It is then already in the original full row.
+This proves the stated bound.
+
+\section{Maximizing the coefficient and resolving equality}
+In the last two cases the partial coefficient multiplier is at
+most $q$. Thus \eqref{pattern} is at most $\max(\ell,g)$.
+For $\theta\ge1/2$ it is strictly below $\ell$, and for
+$\theta<1/2$ equality with the maximum requires $Q=p$,
+multiplier $q$ and $w=0$. In particular the full rows have
+a common $U$ and the remaining line also contains $U$.
+
+Consider the partial pure row. For $\theta\ge1/2$ all pair
+coefficients are at most $1+\theta$ and $2u+v\le2q$.
+Equality requires $u=q$, $w=0$, so all words use just one
+exterior letter. For $0<\theta<1/2$ let $s$ count the full
+cores with the same exterior label as the partial core. At
+$s=q$ the bound is $\ell-\theta w$. At $s=0$ it is at most
+$g-\theta w$ and equality requires $Q=p$, $v=q$.
+
+Suppose $1\le s<q$. The $C(s)$ internal pairs cannot be $Q$
+pairs. Each of the other $q-s$ full cores makes at most one
+$Q$ pair with the group of $s$ since its inner set is fixed.
+Those counted by $v$ make none, because the partial core itself
+is different from all $s$ cores. None of these cross pairs is
+a $P$ pair. Therefore \eqref{pattern} is at most
+\begin{equation}\label{mixedbound}
+ (2-\theta)p-(1-2\theta)C(s)
+ -(2-\theta)(s-1)(q-s)+2s\theta-\theta w.
+\end{equation}
+The unused term $-(2-2\theta)v$ can only reduce it.
+At $\theta=0$ the expression is at most $g$. At $\theta=1/2$
+it is strictly below $\ell$. At the meeting point
+$\theta_*=(q-1)/(2q)$ of \eqref{benchmark}, subtracting
+\eqref{mixedbound} from $g$ gives
+\[
+ \frac{(q-s)(q-s-1)}{2q}+
+ (2-\theta_*)(s-1)(q-s)+\theta_* w.
+\]
+By linearity on the two subintervals the desired comparison
+holds. In the interior, equality can occur only for $q=2$,
+$s=1$, $w=0$ and $0<\theta\le1/4$. It then requires a $Q$ pair
+of full cores, with $u=1$ and $v=0$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Any optimizers violating the claimed formula along a sequence
+would, on a subsequence, have to attain equality in the coefficient
+comparison since both benchmarks are attained. There are just
+three cases left. If all words use the same single exterior
+letter, the ordinary segment bound gives $L$. If all contain
+a common inner $U$, the $q$ full rows and $p$ centers have the
+exact score $qC(B)+p(2B+q-1)$. Each remaining pure word sees
+$q$ earlier words. A remaining double word on an indicated
+core sees one full row and its $q-1$ incident centers, also
+giving $q$ after penalty. The remaining $f-p$ words contribute
+at most $C(f-p)$ among themselves, giving $G$.
+
+Finally take the exceptional mixed pattern with full rows
+$(i,U),(j,U)$ and partial row $(i,U')$ where $U'$ differs from
+$U$ by one exchange. There is one center. The $f-1$ new words
+each see two words in $(i,U)$, none in $(j,U)$ and none at the
+center. Indeed their inner part does not contain $U$ since they
+are new. They form a clique, giving exactly the same residual
+term $C(f-1)+2(f-1)$ as in $G$. No violating sequence exists.
+This proves the formula including any bounded rounding effects
+at the transition.
+\end{proof}
+
+\section{How many failures come from the common inner core?}
+There is a second scale when the number of rows grows. We can
+count the failures witnessed by the common inner core without
+classifying every optimizer there. Set $\psi(x)=\{x\}(1-\{x\})$
+and
+\[
+ c_*=\frac{3}{8\sqrt[3]{4}}\int_0^1(1-z^2)^{1/3}\,dz.
+\]
+\begin{theorem}\label{grow}
+Fix $r\ge4$ and $1/2<\alpha<\beta<1$. The number of sizes in
+$[\alpha V,\beta V]$ for which every signed order loses is at
+least
+\[
+ \left(\frac{3c_*}{8}
+   \big(\beta^{8/(3r)}-\alpha^{8/(3r)}\big)+o(1)\right)n^{8/3}.
+\]
+This is the asymptotic count of the strict victories of the
+construction below for $1\le y\le B^{5/3}$ following complete
+families in this interval.
+\end{theorem}
+\begin{proof}
+First take $N/V$ in a fixed compact subinterval of $(1/2,1)$.
+Define
+\[
+ h_\pm(x)=Bx\pm C(x),\qquad h_\pm(x_\pm)=y,
+ \qquad j_\pm=\lfloor x_\pm\rfloor,\quad
+ t_\pm=y-h_\pm(j_\pm).
+\]
+Use the smaller root for $h_-$ and the nonnegative root for $h_+$.
+With $j=j_\pm$ define
+\begin{align*}
+ A_-(y)&=j C(B)+C(j)(B-j+1)+C(t_-)+2jt_-,\\
+ A_+(y)&=j C(B)+C(j)(2B+j-1)+C(t_+)+jt_+.
+\end{align*}
+Here $A_-$ uses the minus index throughout and $A_+$ the plus.
+These are the two exterior scores, with different completed
+row counts allowed. In $A_+$ put in all $j$ pure rows on one
+inner core and their $C(j)$ centers. The next row has $B+j$
+positions, its $B$ pure words and $j$ new centers. They form a
+clique and each contributes $j$ to the previous adjusted score.
+There are enough exterior letters since $d=\Omega(n)$ and
+$j=O(B^{2/3})$.
+
+\paragraph{Signed value on the growing scale.}
+Fix $0<\delta<1$ and restrict first to
+$\delta B^{5/3}\le y\le B^{5/3}$. Then the best signed value
+is $E_0+A_-(y)$. Indeed Theorem~\ref{nested} bounds the signed
+deficit by $O(ny)$ since the exterior family has maximum degree
+at most $rn$. The same proof as for fixed rows gives $O(y)$
+errors by \eqref{close}, and $y=o(n^{r-2})$ still forces the
+single exterior link. In the link, as long as
+rank is at least three and ground size is at least $k/2$,
+either first preferred branch contains at least order $k^2$
+words. Hence the segment stays in one branch at every step,
+preserving its score. If the ground size first falls below
+$k/2$, the active-direction bound of Section 2 with $j=1$
+gives average degree at most $(1/2+o(1))k$, below the
+$(1+o(1))k$ of $A_-$. Otherwise we reach rank two on at
+most $B+1$ letters, since a one preference preserves corank
+and zero decreases it. By adding isolated vertices and applying
+Ahlswede and Katona \cite{AK}, the score is at most that of
+the quasi-star or quasi-complete graph on $B+1$ points. The
+quasi-complete graph has maximum degree $O(\sqrt y)=o(B)$,
+whereas the quasi-star gives $A_-$. This proves the assertion.
+
+\paragraph{The two fractional parts.}
+Put $u=y/B^{5/3}$. Uniformly for $\delta\le u\le1$,
+\begin{equation}\label{phase}
+ \frac{2(A_+(y)-A_-(y))}{B^2}
+ =\psi(x_-)-\psi(x_+)-u^3+o(1).
+\end{equation}
+To verify this let $P_\pm$ denote twice the corresponding
+completed-row polynomial in a real variable $x$, so that
+$P_\pm(j)$ excludes the $t_\pm$ terms. For $x=O(B^{2/3})$,
+\[
+ P_-(x)=B^2x+Bx^2-x^3+O(B^{5/3}),\qquad
+ P_+(x)=B^2x+2Bx^2+x^3+O(B^{5/3}).
+\]
+Since $P_\pm'(x)=B^2+O(B^{5/3})$ there, and
+$t_\pm=B\{x_\pm\}+O(B^{2/3})$, the rounding correction
+$2A_\pm-P_\pm(x_\pm)$ is $-B^2\psi(x_\pm)+O(B^{5/3})$.
+For evaluating the two leading polynomials we can replace the
+roots by the solutions of $Bx\pm x^2/2=y$, at cost $O(B^{5/3})$
+by the mean value theorem. Writing $v=y/B^2$, the difference
+of the leading polynomials at these roots is
+\[
+ B^3\big((1+2v)^{3/2}-(1-2v)^{3/2}-6v\big)
+ =-B^3v^3+O(B^3v^5),
+\]
+which proves \eqref{phase}.
+
+As $B$ grows, the triples $(u,\{x_-\},\{x_+\})$, counted with
+mass $B^{-5/3}$ per size, converge to Lebesgue measure on
+$[\delta,1]\times[0,1]^2$. Here is a direct Fourier verification.
+On any fixed subinterval in $u$, take the phase
+$\phi=m_-x_-+m_+x_+$ for integers not both zero.
+With derivatives in $y$, we have
+\[
+ x_\pm'=\big((B\mp1/2)^2\pm2y\big)^{-1/2},\qquad
+ x_\pm''=O(B^{-3}).
+\]
+If $m_-+m_+\ne0$, $|\phi'|\asymp B^{-1}$. Otherwise the
+difference of the two reciprocal square roots has magnitude
+$\asymp_\delta B^{-4/3}$, by rationalization. The exponential
+sum with phase $2\pi\phi$ differs from its integral by
+$O(1+B^{5/3}/B)$. Integrate by parts once. With
+$D_0=\inf|\phi'|$, the integral is
+$O(D_0^{-1}+B^{5/3}B^{-3}D_0^{-2})=O_\delta(B^{4/3})$,
+allowing constants depending on the frequencies. This is
+$o(B^{5/3})$. Approximation by trigonometric polynomials in the
+last two coordinates and steps in the first proves convergence
+on the torus, which suffices for \eqref{phase}.
+
+\paragraph{Counting.}
+Equality in the limiting comparison has measure zero, by fixing
+the last two coordinates first. Let $\delta$ decrease to zero,
+discarding at most $\delta B^{5/3}$ sizes per interval. Thus
+the limiting count per $B^{5/3}$ is
+\[
+ \int_0^1\int_0^1(\psi(x)-\psi(y))_+^{1/3}\,dx\,dy=c_* .
+\]
+Indeed $|1-2x|$ and $|1-2y|$ are independent uniforms and
+$4\psi(x)=1-(1-2x)^2$. Integrate over the resulting triangle
+by setting the smaller coordinate equal to the larger times $z$.
+Finally the intervals of sizes are disjoint by the binomial
+increments. The errors are uniform in the indicated density
+range by subsequence extraction. Summing $B^{5/3}$ over the
+relevant $k$ gives the stated factor by a Riemann sum from
+$\alpha^{1/r}$ to $\beta^{1/r}$. Cutting at the endpoints
+of the density range changes at most two such intervals.
+\end{proof}
+
+\section{Finite comparisons and scope}
+The script \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/checks/row_counts.py}{\texttt{row\_counts.py}} constructs both exterior
+families and counts edges via shared lines. It checks $3942$
+pairs of constructions at ranks four, five and seven, including
+$984$ tests of the mixed equality pattern. It also checks
+\eqref{mixedbound} with exact fractions at $21420$ combinations
+of $q,s,\theta$ through $q=120$.
+
+The signed score in the following examples was computed by a
+separate recursion on the first preferred bit. If the segment
+fits, restrict to that branch. Otherwise add its full score
+and recurse on the residual size in the other branch. Each
+residual word has $r$ edges into a full one branch or $n-r$
+into a full zero branch. The base case at rank zero or corank
+zero has score zero. In all $24$ sampled comparisons the signed
+score is $E_0+L$. Here are six results at rank four. The last
+column is the score of the common inner core construction less
+the computed signed optimum.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$&$k$&$q$&$f$&Difference\\
+\midrule
+21&18&2&3&1\\
+33&30&2&7&$-3$\\
+40&36&3&10&0\\
+52&48&3&13&9\\
+57&52&4&16&14\\
+78&72&5&25&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+These computations do not certify unrestricted optimality at
+these dimensions.
+
+The script \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/checks/growing_rows.py}{\texttt{growing\_rows.py}} counts the strict comparisons
+$A_+>A_-$ without enumerating all sizes. Between successive
+breakpoints of either row index the quadratic terms cancel
+and the difference is affine in $y$. Counting the positive
+integers in each piece gives the following checks, compared
+with $c_*\simeq0.198747$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$B$&Pieces&Strict wins through $B^{5/3}$&Proportion\\
+\midrule
+$10^3$&200&$16\,012$&0.160120\\
+$10^6$&$19\,999$&$1\,950\,564\,966$&0.195056\\
+$10^9$&$2\,000\,000$&$198\,379\,686\,569\,193$&0.198380\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script checks its counting method against full enumeration
+at $B=a^3$ for $3\le a\le13$. These are checks on the two
+score functions alone.
+
+Lean 4.34.1 checks $17$ declarations in
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/lean/RepeatedRows.lean}{\texttt{RepeatedRows.lean}}, including the row counts, coefficient
+comparison at the meeting point and the algebraic margins in
+the trimming argument. The selection, concentration and complete
+theorems remain written proofs.
+
+The exact unrestricted formula holds for fixed row count and
+away from the ends of the row. The count on the growing scale
+is for a particular construction. Other constructions might
+yield further failures.
+
+No priority claim is made.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+declarations. The main theorems rely on the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{9}
+\bibitem{AK} R. Ahlswede and G. O. H. Katona,
+\href{https://real.mtak.hu/21103/1/paper_37.pdf}{\emph{Graphs with
+maximal number of adjacent pairs of edges}}, Acta Math. Acad.
+Sci. Hungar. \textbf{32} (1978), 97--120.
+\bibitem{DGS} S. Das, W. Gan and B. Sudakov,
+\href{https://people.math.ethz.ch/~sudakovb/erdos-rademacher-ekr.pdf}{\emph{The minimum number of disjoint pairs in set systems and related problems}},
+Combinatorica \textbf{36} (2016), 623--660.
+\bibitem{Dense} R. Gounder and S. Schmidt, \emph{Exact recursion
+at positive density in the Kleitman--West problem}, companion
+preprint, 30 December 2026.
+\bibitem{Unions} R. Gounder and S. Schmidt, \emph{Exact nesting
+near unions of stars in the Kleitman--West problem}, companion
+preprint, 30 December 2026.
+\bibitem{Zeng} J. Zeng, \emph{Uniform asymptotics for the Kleitman--West
+problem}, \href{https://arxiv.org/abs/2611.05162}{arXiv:2611.05162}.
+\end{thebibliography}
+\end{document}
