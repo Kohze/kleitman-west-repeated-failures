@@ -38,7 +38,7 @@ with tempfile.TemporaryDirectory(dir=tmp) as path:
     version=run(lean,"--version")
     assert "version 4.34.1" in version
     log=version+"Mathlib "+revision+"\n"
-    names=['RepeatedRows']
+    names=['RepeatedRows', 'Trades']
     for name in names:
         code=(base/"lean"/(name+".lean")).read_bytes()
         assert not re.search(rb"\b(sorry|axiom|admit|unsafe|native_decide|sorryAx)\b",code)

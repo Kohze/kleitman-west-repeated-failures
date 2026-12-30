@@ -15,51 +15,55 @@
     }
   ],
   "date": "2026-12-30",
-  "abstract": "For each fixed rank at least four, in the interior of every fixed row q ≥ 2 above a dense binomial size, we determine the exact gap between the unrestricted and signed optima. The limiting proportion of failures within that row is (q−1)/(2q). Counting an explicit construction across growing rows gives at least a constant times n to the power 8/3 failing sizes in every fixed density interval strictly between one half and one.",
-  "scope": "The proof uses the companion preprint Exact recursion at positive density in the Kleitman-West problem. The unrestricted formula assumes at least q+1 exterior letters and a fixed density gap. The growing-row comparison supplies a lower bound.",
+  "abstract": "We determine the signed-order gap in the interior of fixed rows above dense binomial sizes. For each fixed rank r at least four, in any density interval strictly between one half and one, at least a constant times n^(r-4/3) sizes force a degree-preserving exchange of two members for two nonmembers in every optimum.",
+  "scope": "The asymptotic statements have no effective starting dimension here. The result counts failures of additive threshold representation. It gives no matching upper bound on their frequency.",
   "keywords": [
     "Johnson graph",
     "Kleitman–West problem",
     "signed lexicographic order",
     "edge isoperimetry"
   ],
-  "pages": 11,
+  "pages": 13,
   "pdf": {
     "path": "Repeated-Failures-of-Signed-Orders-at-Positive-Density.pdf",
-    "sha256": "0e4bc49bea0c688eccda7e7e333d62ad86fab4d830a4d1eac8e0dfccb1bfb196",
-    "bytes": 270049
+    "sha256": "c8193bac5cea12cee42c0fb61cbeee995524654f8ea7f1175d15f564cc128c76",
+    "bytes": 296229
   },
   "tex": {
     "path": "Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex",
-    "sha256": "d12815c5ef7a1c2ce8c70f730487561c0aabb89d729d532429faa974d1a52b5e",
-    "bytes": 39714
+    "sha256": "7452d86bc54e1b57b9b5a89b6d0976ffba3b04d8cd44e3b73db3956b71426644",
+    "bytes": 49638
   },
-  "pdf_url": "https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.1.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.pdf",
-  "tex_url": "https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.1.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex",
+  "pdf_url": "https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.2.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.pdf",
+  "tex_url": "https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.2.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex",
   "repository": "https://github.com/Kohze/kleitman-west-repeated-failures",
-  "source_directory": "https://github.com/Kohze/kleitman-west-repeated-failures/tree/v1.1.0/",
+  "source_directory": "https://github.com/Kohze/kleitman-west-repeated-failures/tree/v1.2.0/",
   "citation": "Repeated-Failures-of-Signed-Orders-at-Positive-Density.bib",
-  "release": "https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.1.0",
-  "version": "v1.1.0",
+  "release": "https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.2.0",
+  "version": "v1.2.0",
   "status": "preprint",
   "resource_type": "report",
   "ai_disclosure": "OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.",
-  "formal_scope": "The checks cover the row arithmetic, transition coefficients and trimming margins. The proofs of concentration, selection and the limiting count remain written mathematics.",
+  "formal_scope": "The formal checks cover selected score identities, comparison inequalities and cancellation arithmetic. The counting, nesting and structural arguments remain on paper.",
   "declarations": {
-    "RepeatedRows": 17
+    "RepeatedRows": 17,
+    "Trades": 5
   },
   "lean_sources": [
-    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/lean/RepeatedRows.lean"
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/lean/RepeatedRows.lean",
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/lean/Trades.lean"
   ],
   "computations": [
-    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/checks/row_counts.py",
-    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/checks/growing_rows.py"
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/checks/row_counts.py",
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/checks/growing_rows.py",
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/checks/trades.py"
   ],
   "evidence": [
-    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/evidence/growing_rows.json",
-    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/evidence/lean.txt",
-    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/evidence/row_counts.json"
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/evidence/growing_rows.json",
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/evidence/lean.txt",
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/evidence/row_counts.json",
+    "https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/evidence/trades.json"
   ],
-  "changes": "Specifies when the initial approximation at limiting density one half is available in a chosen orientation.",
-  "previous_release": "https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.0.0"
+  "changes": "Extends the obstruction from signed orders to arbitrary additive thresholds. In the strict comparison range every optimizer violates cancellation on two sets. The obstruction also propagates through optimal links.",
+  "previous_release": "https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.1.0"
 }

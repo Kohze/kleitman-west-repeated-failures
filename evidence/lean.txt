@@ -19,5 +19,13 @@ c7eb61ab182d6e8641c5ef0614214a82843b9c941bc0d04cfd25cd3d378cca94  RepeatedRows.l
 'RepeatedRows.twoExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RepeatedRows.doubleMarginPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+3ca6a41550f1127f9a46b90dd3685105ae632eba4f477f14086620e805d147f1  Trades.lean
+'Trades.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.collected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying CubeReview.Trades
 replaying CubeReview.RepeatedRows
 Exit status 0

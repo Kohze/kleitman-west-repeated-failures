@@ -9,16 +9,14 @@ authors:
 - given-names: Samuel
   family-names: Schmidt
   affiliation: Vaionex Corporation, Cornell University
-version: 1.1.0
+version: 1.2.0
 date-released: '2026-12-30'
 repository-code: https://github.com/Kohze/kleitman-west-repeated-failures
-url: https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.1.0
-abstract: For each fixed rank at least four, in the interior of every fixed row q
-  ≥ 2 above a dense binomial size, we determine the exact gap between the unrestricted
-  and signed optima. The limiting proportion of failures within that row is (q−1)/(2q).
-  Counting an explicit construction across growing rows gives at least a constant
-  times n to the power 8/3 failing sizes in every fixed density interval strictly
-  between one half and one.
+url: https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.2.0
+abstract: We determine the signed-order gap in the interior of fixed rows above dense
+  binomial sizes. For each fixed rank r at least four, in any density interval strictly
+  between one half and one, at least a constant times n^(r-4/3) sizes force a degree-preserving
+  exchange of two members for two nonmembers in every optimum.
 keywords:
 - Johnson graph
 - Kleitman–West problem
@@ -37,5 +35,5 @@ preferred-citation:
     affiliation: Vaionex Corporation, Cornell University
   year: 2026
   month: 12
-  url: https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.1.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.pdf
-  notes: Research preprint, version 1.1.0
+  url: https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.2.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.pdf
+  notes: Research preprint, version 1.2.0

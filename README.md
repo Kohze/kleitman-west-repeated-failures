@@ -1,25 +1,25 @@
 # Repeated failures of signed orders at positive density
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)  
-Research preprint · 30 December 2026 · [v1.1.0](https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.1.0) · [Correspondence](mailto:robin@vaionex.com)
+Research preprint · 30 December 2026 · [v1.2.0](https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.2.0) · [Correspondence](mailto:robin@vaionex.com)
 
-[PDF](https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.1.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.bib) · [Download all files](https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.1.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density-source.zip)
+[PDF](https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.2.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.bib) · [Download all files](https://github.com/Kohze/kleitman-west-repeated-failures/releases/download/v1.2.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density-source.zip)
 
-For each fixed rank at least four, in the interior of every fixed row q ≥ 2 above a dense binomial size, we determine the exact gap between the unrestricted and signed optima. The limiting proportion of failures within that row is (q−1)/(2q). Counting an explicit construction across growing rows gives at least a constant times n to the power 8/3 failing sizes in every fixed density interval strictly between one half and one.
+We determine the signed-order gap in the interior of fixed rows above dense binomial sizes. For each fixed rank r at least four, in any density interval strictly between one half and one, at least a constant times n^(r-4/3) sizes force a degree-preserving exchange of two members for two nonmembers in every optimum.
 
-The proof uses the companion preprint Exact recursion at positive density in the Kleitman-West problem. The unrestricted formula assumes at least q+1 exterior letters and a fixed density gap. The growing-row comparison supplies a lower bound.
+The asymptotic statements have no effective starting dimension here. The result counts failures of additive threshold representation. It gives no matching upper bound on their frequency.
 
-## Changes in v1.1.0
+## Changes in v1.2.0
 
-Specifies when the initial approximation at limiting density one half is available in a chosen orientation. [Previous edition](https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.0.0).
+Extends the obstruction from signed orders to arbitrary additive thresholds. In the strict comparison range every optimizer violates cancellation on two sets. The obstruction also propagates through optimal links. [Previous edition](https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.1.0).
 
 ## Formal checks
 
-The checks cover the row arithmetic, transition coefficients and trimming margins. The proofs of concentration, selection and the limiting count remain written mathematics.
+The formal checks cover selected score identities, comparison inequalities and cancellation arithmetic. The counting, nesting and structural arguments remain on paper.
 
-[RepeatedRows.lean](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/lean/RepeatedRows.lean) (17)
+[RepeatedRows.lean](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/lean/RepeatedRows.lean) (17) · [Trades.lean](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/lean/Trades.lean) (5)
 
-The [Lean log](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/evidence/lean.txt) records 17 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
+The [Lean log](https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/evidence/lean.txt) records 22 axiom reports, module source hashes and kernel replay. The main theorems rely on the written proofs.
 
 ## Reproduce the checks
 
@@ -31,6 +31,18 @@ python -B checks/growing_rows.py
 ```
 
 The Python scripts count exterior edges by their lines, check the signed recursion and count wins by walking through row breakpoints. These finite checks test particular steps of the proof.
+
+### New numerical checks
+
+The additional check tests packing of single-exterior links, the finite trade obstruction and preservation under lifting. It does not reprove the asymptotic nesting results.
+
+Run from the top of a fresh source copy. These programs use the Python standard library. The expected JSON results are in [evidence](https://github.com/Kohze/kleitman-west-repeated-failures/tree/v1.2.0/evidence).
+
+```text
+python -B checks/trades.py
+```
+
+### Kernel replay
 
 To repeat the kernel replay, use Lean 4.34.1 with a [built Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612) including dependencies in .lake/packages. The optional argument `--prefix` accepts the Lean installation directory containing bin.
 

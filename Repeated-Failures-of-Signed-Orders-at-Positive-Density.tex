@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Signed orders at positive density}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.2.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -41,7 +41,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.2.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -57,7 +57,10 @@ $(q-1)/(2q)$. We also prove exact nesting near binomial sizes
 throughout this density range. Counting witnesses across growing
 rows yields at least a constant times $n^{8/3}$ failures in every
 fixed density interval strictly above half and below one.
-The proofs use the local estimates
+In each such interval we further obtain
+$\Omega(n^{r-4/3})$ sizes at which every optimizer violates
+cancellation on two sets, excluding all additive threshold
+representations. The proofs use the local estimates
 of the companion paper on exact recursion.
 \end{abstract}
 
@@ -752,8 +755,203 @@ $\alpha^{1/r}$ to $\beta^{1/r}$. Cutting at the endpoints
 of the density range changes at most two such intervals.
 \end{proof}
 
+\section{An obstruction to additive thresholds}\label{thresholds}
+
+A threshold family consists of the words $X$ with
+$\sum_{i\in X}w_i\ge c$ for real letter weights $w_i$ and a
+real cutoff $c$. A signed initial segment has such a description:
+use successively decreasing powers of two with signs set by
+the preferred bits. In this section we exclude the larger
+class of all threshold families at many of the sizes above.
+
+Call two distinct members $X_1,X_2$ and two distinct nonmembers
+$Y_1,Y_2$ a \emph{trade} if their incidence vectors satisfy
+\[
+ {\bf 1}_{X_1}+{\bf 1}_{X_2}={\bf 1}_{Y_1}+{\bf 1}_{Y_2}.
+\]
+Thus a trade violates the distinct cancellation condition
+$\mathrm{DCC}_2$ of \cite[Section 2.2]{KR}. It precludes a
+threshold representation by summing the weight inequalities.
+It also gives another family with the same letter frequencies,
+without any assertion that its edge count is unchanged.
+
+\begin{theorem}\label{thresh}
+Fix $r\ge4$ and $1/2<\alpha<\beta<1$. At
+$\Omega_{r,\alpha,\beta}(n^{r-4/3})$ distinct sizes in
+$[\alpha V,\beta V]$, every optimizer admits a trade.
+The conclusion holds also in the reflected interval
+$[(1-\beta)V,(1-\alpha)V]$. In particular no threshold family
+is optimal at these sizes.
+\end{theorem}
+
+We first give a finite reason why a second exterior letter
+matters. In the next two lemmas $A$ is a fixed $k$-set.
+No shifting of the optimizer is required.
+
+\begin{lemma}\label{splittrade}
+Suppose $r\ge4$, $B=k-r+2\ge r$ and
+$\F=\cl A\cup Y$ with $Y$ exterior, $|Y|=y\le C(B)$.
+If some $W\in Y$ uses at least two exterior letters, then
+$\F$ admits a trade involving $W$ and a member of $\cl A$.
+\end{lemma}
+\begin{proof}
+Split $W=P\sqcup Q$ with $|P|=2$, $|Q|=r-2$ and each part
+meeting the exterior. Put $K=|A\setminus W|\ge B$.
+Choose disjoint subsets $S,T$ of $A\setminus W$ of sizes
+$2,r-2$ respectively, uniformly over ordered choices.
+Both marginals are uniform. The proposed replacements
+are $P\cup T$ and $Q\cup S$. Each is exterior and differs
+from $W$. Their two ranges are disjoint, since their
+intersections with $W$ are $P$ and $Q$.
+Their respective range sizes are $\binom K{r-2}$ and
+$\binom K2$, each at least $C(B)$ since $2\le r-2\le K-2$.
+Hence the probability of at least one replacement in $Y$
+is at most $(y-1)/C(B)<1$, by the union bound. Choosing
+neither in $Y$ gives the trade with $W$ and $S\cup T$.
+\end{proof}
+
+Write $L_B(s)$ for the number of adjacent pairs among the
+first $s$ edges in ordinary lexicographic order on $B+1$
+points. This is $A_-(s)$ from the preceding section in
+its range of use.
+
+\begin{lemma}\label{singleonly}
+Let $r\ge4$, $B\ge r$, $1\le d\le B/3$ and
+$0\le y\le B^2/500$. Among the exterior families of size
+$y$ with just one exterior letter in each word, the largest
+internal edge count is $L_B(y)$. The exterior letter need
+not initially be common to the words.
+\end{lemma}
+\begin{proof}
+Sort the links at exterior letters by decreasing sizes
+$m_0,\ldots,m_{d-1}$. Each link has rank $r-1\le k/2$
+on $k$ letters. By \cite[Theorem 1]{Quadratic} its score
+is at most $L_B(m_i)$. Between two links the contacts form
+a matching of size at most the smaller link size. Taking
+ordinary initial segments in the same order attains all
+these bounds simultaneously. Thus it suffices to maximize
+\begin{equation}\label{list}
+ \sum_{i=0}^{d-1}\big(L_B(m_i)+i m_i\big).
+\end{equation}
+
+We give the specialization of the row argument of
+\cite[Sections 3--4]{Triples} with no centers. Write
+$b(a)=Ba-C(a)$ and $m_i=b(a_i)+x_i$, $0\le x_i<B-a_i$.
+Then $Q=\sum_i a_i\le 2y/B\le B/250$, and
+\[
+ L_B(m_i)=a_i C(B)+C(a_i)(B-a_i+1)+C(x_i)+2a_i x_i .
+\]
+Among maximizing lists choose one maximizing $Q$.
+In a block with common $a_i=a$ starting at $i_0$,
+the variable part at fixed sum of remainders is
+$\sum(C(x_i)+(i-i_0)x_i)$. These are the common-row and
+common-column pairs of a diagram of width and height at
+most $B-a$, since $d\le B/3$. The rectangle lemma of
+\cite[Section 3]{Triples} allows packing into full rows
+of length $B-a$ and at most one remainder. A full row
+would increase $Q$ and the packed list still respects
+both block boundaries. Hence in each block just the
+first position need have a positive remainder. If two
+blocks have positive remainders, transfer between these
+positions up to emptying one or filling the other.
+Order is preserved and the variable part is a strictly
+convex quadratic on this interval, impossible at an
+interior maximum.
+
+Write $x$ for the only remainder, at position $i$
+with $a=a_i$. Then $a+i\le Q$ since all preceding
+links have at least one row. Set $x=i=a=0$ if
+there is no remainder. Put
+\[
+ P_0=\sum_j C(a_j),\quad Z=\sum_j ja_j,\quad
+ w=C(Q)-P_0,\quad R=w-Z\ge0 .
+\]
+Indeed $w$ counts pairs of full rows in different links
+and $Z$ counts those at equal row indices. We have
+$y=b(Q)+w+x$. Substitution in \eqref{list} gives
+\[
+ Q C(B)+(P_0+Z)B-\sum_j C(a_j)(a_j-1+j)
+       + C(x)+(2a+i)x.
+\]
+Compare with
+\[
+ L_B(y)=Q C(B)+C(Q)(B-Q+1)+2Q(w+x)+L_{B-Q}(w+x).
+\]
+Here $L_{B-Q}(w+x)\ge C(\min(x,B-Q))\ge C(x)-(Q-a)x$,
+using $x<B-a$. Moreover
+\begin{align*}
+ C(Q)(Q-1)-\sum_j C(a_j)(a_j-1+j)
+ &\le (Q-1)w+\sum_j C(a_j)(Q-a_j)\\
+ &\le 2Qw .
+\end{align*}
+For the latter bound each pair of links $j<l$ contributes
+$a_j a_l(a_j+a_l-2)/2\le Qa_j a_l/2$ to the sum.
+Using $a+i\le Q$, the value in \eqref{list} is at most
+$L_B(y)-RB$. A single lexicographic link attains $L_B(y)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thresh}]
+First take $N/V$ in a closed subinterval of $(\alpha,\beta)$
+of positive length. For $1\le y\le B^{5/3}$ and large $n$
+we have $B\ge r$, $d\le B/3$ and $y\le B^2/500$ uniformly.
+Indeed $d/B\le 2^{1/r}-1+o(1)$. The resulting sizes are
+inside the desired interval. By Theorem~\ref{nested} each
+optimizer at $N+y$ contains $\cl A$ for some $k$-set $A$.
+Whenever $A_+(y)>A_-(y)$ it must have a word using two or
+more exterior letters. Otherwise Lemma~\ref{singleonly}
+bounds its score by $r(k-r)N/2+(B-1)y+A_-(y)$, strictly
+beaten by the construction of Theorem~\ref{grow}.
+Lemma~\ref{splittrade} now applies to every optimizer.
+The strict comparison count in Theorem~\ref{grow} gives
+$\Omega(n^{8/3})$ sizes. This proves the claimed exponent
+at rank four. The same argument applies to the positive
+gap in Theorem~\ref{main} at fixed $q$.
+
+To pass from rank $r-1$ to $r\ge5$, use all $k$ with
+$\binom kr/V$ in the same closed subinterval. By induction
+on ground $k$, choose the link sizes in a fixed density
+interval, say $[2/3,3/4]$, where every link optimizer has
+a trade. By \cite[Theorem 1]{Dense} at each resulting
+size every optimizer, after relabeling, consists of
+$\cl A$ and such an optimal link at a new letter.
+Appending that letter to all four words of the link
+trade preserves the incidence identity and both
+nonmembers stay outside. There are order $n$ disjoint
+binomial intervals, each giving at least a constant
+times $k^{r-1-4/3}$ sizes. This proves the bound.
+Family complementation preserves optimality by regularity
+and interchanges the two sides of a trade.
+\end{proof}
+
+\paragraph{The middle slice and the first finite failures.}
+In the strict interval of \cite[Theorem 1]{Middle}, every
+optimizer up to relabeling and complementing words contains
+all $b$-sets on $2b-2$ letters and a word using both
+remaining letters. There are $2b+1+q$ extra words where
+$0\le4q<b-7$. Lemma~\ref{splittrade} applies with
+$B=r=b$ for large $b$. Complementing individual words
+preserves the incidence identity.
+
+There is also a finite consequence of \cite[Section 5]{Middle}.
+Through dimension thirteen, the sizes admitting no threshold
+optimizer coincide with those admitting no signed optimizer.
+Indeed the first exceptional family, of size $227$ in
+$J(12,4)$, contains $\binom{[10]}4$ and every word
+containing $\{1,2\}$. It admits the trade
+\[
+ \{1,2,11,12\},\quad\{3,4,5,6\}
+ \quad\longleftrightarrow\quad
+ \{1,3,4,11\},\quad\{2,5,6,12\}.
+\]
+The same trade with $11,12$ replaced by $12,13$ works for
+the second exception in $J(13,4)$. The remaining two
+come from the first family and its complement by adjoining
+a common letter. These operations preserve the obstruction,
+and uniqueness up to relabeling is part of the cited
+finite result. In every other case a signed segment suffices.
+
 \section{Finite comparisons and scope}
-The script \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/checks/row_counts.py}{\texttt{row\_counts.py}} constructs both exterior
+The script \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/checks/row_counts.py}{\texttt{row\_counts.py}} constructs both exterior
 families and counts edges via shared lines. It checks $3942$
 pairs of constructions at ranks four, five and seven, including
 $984$ tests of the mixed equality pattern. It also checks
@@ -787,7 +985,7 @@ $n$&$k$&$q$&$f$&Difference\\
 These computations do not certify unrestricted optimality at
 these dimensions.
 
-The script \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/checks/growing_rows.py}{\texttt{growing\_rows.py}} counts the strict comparisons
+The script \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/checks/growing_rows.py}{\texttt{growing\_rows.py}} counts the strict comparisons
 $A_+>A_-$ without enumerating all sizes. Between successive
 breakpoints of either row index the quadratic terms cancel
 and the difference is affine in $y$. Counting the positive
@@ -809,7 +1007,7 @@ at $B=a^3$ for $3\le a\le13$. These are checks on the two
 score functions alone.
 
 Lean 4.34.1 checks $17$ declarations in
-\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/lean/RepeatedRows.lean}{\texttt{RepeatedRows.lean}}, including the row counts, coefficient
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/lean/RepeatedRows.lean}{\texttt{RepeatedRows.lean}}, including the row counts, coefficient
 comparison at the meeting point and the algebraic margins in
 the trimming argument. The selection, concentration and complete
 theorems remain written proofs.
@@ -819,13 +1017,24 @@ away from the ends of the row. The count on the growing scale
 is for a particular construction. Other constructions might
 yield further failures.
 
+For Section~\ref{thresholds}, the program
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/checks/trades.py}{\texttt{trades.py}}
+maximizes \eqref{list} by a separate dynamic program
+on 3,135 finite parameter choices. It checks the four
+exceptional examples, the trade lift and the probability
+bound over 606,717 draws in 72 test families. The file
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/lean/Trades.lean}{\texttt{Trades.lean}}
+checks five deductions involving cancellation, sampling
+and the score comparison. The incidence construction,
+packing reduction and asymptotic count are written proofs.
+
 No priority claim is made.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.2.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/Repeated-Failures-of-Signed-Orders-at-Positive-Density.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-repeated-failures/blob/v1.2.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}
@@ -845,5 +1054,16 @@ at positive density in the Kleitman--West problem}, \href{https://github.com/Koh
 near unions of stars in the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-star-unions/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Zeng} J. Zeng, \emph{Uniform asymptotics for the Kleitman--West
 problem}, \href{https://arxiv.org/abs/2611.05162}{arXiv:2611.05162}.
+\bibitem{KR} C. Klivans and V. Reiner,
+\emph{Shifted set families, degree sequences, and plethysm},
+\href{https://arxiv.org/abs/math/0610787}{arXiv:math/0610787}.
+\bibitem{Quadratic} R. Gounder and S. Schmidt,
+\emph{The Kleitman--West problem in a uniform quadratic range},
+\href{https://github.com/Kohze/kleitman-west-uniform-quadratic-range/releases/tag/v1.0.0}{preprint v1.0.0}, 30 December 2026.
+\bibitem{Triples} R. Gounder and S. Schmidt, \emph{The Kleitman--West
+problem for triples}, \href{https://github.com/Kohze/kleitman-west-triples/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
+\bibitem{Middle} R. Gounder and S. Schmidt, \emph{When every signed
+lexicographic order loses on the middle slice},
+\href{https://github.com/Kohze/kleitman-west-signed-orders/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \end{thebibliography}
 \end{document}
